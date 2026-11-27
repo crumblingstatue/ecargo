@@ -4,7 +4,7 @@ use {
         project::Project,
         ui::{Gui, PkgFilter, central_top_bar, widgets::VersionBadge},
     },
-    eframe::egui,
+    eframe::egui::{self, scroll_area::ScrollSource},
 };
 
 pub(crate) fn package_list_ui(project: &Project, ui: &mut egui::Ui, gui: &mut Gui) {
@@ -35,11 +35,10 @@ pub(crate) fn package_list_ui(project: &Project, ui: &mut egui::Ui, gui: &mut Gu
         ));
     });
     ui.separator();
-    egui::ScrollArea::vertical().auto_shrink(false).show_rows(
-        ui,
-        22.0,
-        filtered.len(),
-        |ui, range| {
+    egui::ScrollArea::vertical()
+        .auto_shrink(false)
+        .scroll_source(ScrollSource::ALL)
+        .show_rows(ui, 22.0, filtered.len(), |ui, range| {
             egui::Grid::new("pkg_list_grid").show(ui, |ui| {
                 for &key in &filtered[range] {
                     let pkg = &project.packages[key];
@@ -67,6 +66,5 @@ pub(crate) fn package_list_ui(project: &Project, ui: &mut egui::Ui, gui: &mut Gu
                     ui.end_row();
                 }
             });
-        },
-    );
+        });
 }
