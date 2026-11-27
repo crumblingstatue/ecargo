@@ -438,7 +438,7 @@ fn pkg_info_ui(ui: &mut egui::Ui, pkg: &Pkg, packages: &PkgSlotMap, gui: &mut Gu
     if pkg.cm_pkg.source.as_ref().is_some_and(|src| src.is_crates_io()) {
         ui.horizontal(|ui| {
             ui.label("crates.io");
-            ui.hyperlink(format!("https://crates.io/crates/{}", &pkg.cm_pkg.name));
+            ui.hyperlink(format!("https://crates.io/crates/{}", pkg.cm_pkg.name));
         });
         ui.horizontal(|ui| {
             ui.label("docs.rs");
