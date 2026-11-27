@@ -6,7 +6,7 @@ use {
         project::{Pkg, PkgKey, PkgSlotMap, Project, dep_matches_pkg},
         style::{Colors, Style},
     },
-    eframe::egui::{self, Align2},
+    eframe::egui::{self, Align2, scroll_area::ScrollSource},
     egui_commonmark::CommonMarkCache,
     std::fmt::Display,
     tab::Tab,
@@ -498,9 +498,12 @@ fn pkg_info_ui(ui: &mut egui::Ui, pkg: &Pkg, packages: &PkgSlotMap, gui: &mut Gu
         };
     });
     ui.separator();
-    egui::ScrollArea::vertical().show(ui, |ui| {
-        pkg_info_collapsibles_ui(pkg, gui, ui, packages);
-    });
+    egui::ScrollArea::both()
+        .auto_shrink([true, false])
+        .scroll_source(ScrollSource::ALL)
+        .show(ui, |ui| {
+            pkg_info_collapsibles_ui(pkg, gui, ui, packages);
+        });
 }
 
 fn pkg_info_collapsibles_ui(pkg: &Pkg, gui: &mut Gui, ui: &mut egui::Ui, packages: &PkgSlotMap) {
