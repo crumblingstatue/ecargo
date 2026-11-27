@@ -8,7 +8,8 @@ use {
     app::App,
     clap::Parser,
     eframe::{NativeOptions, egui},
-    std::path::PathBuf,
+    egui_system_font_frog::SystemFontProvider,
+    std::{path::PathBuf, sync::Arc},
 };
 
 #[derive(clap::Parser)]
@@ -43,6 +44,7 @@ fn main() {
                 egui_extras::install_image_loaders(&cc.egui_ctx);
                 cc.egui_ctx
                     .send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(1280., 720.)));
+                cc.egui_ctx.add_font_provider(Arc::new(SystemFontProvider::new()));
                 let mut app = App::new(&cc.egui_ctx).unwrap();
                 if let Some(path) = &args.manifest_path {
                     app.load_project_async(path.to_owned(), args);

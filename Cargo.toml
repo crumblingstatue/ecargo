@@ -10,17 +10,25 @@ repository = "https://github.com/crumblingstatue/ecargo"
 [dependencies]
 anyhow = "1.0.82"
 cargo_metadata = "0.23.1"
-eframe = "0.34"
-egui_commonmark = "0.23"
+eframe.version = "0.37"
+eframe.default-features = false
+eframe.features = ["glow", "x11", "wayland", "clipboard"]
+egui_commonmark = "0.26"
 slotmap = "1.0.7"
 cargo-platform = "0.3.2"
 open = "5.1.2"
 directories = "6.0.0"
 toml = "1.1"
 serde = { version = "1.0.199", features = ["derive"] }
-egui_extras = { version = "0.34", features = ["file", "http", "svg"] }
+egui_extras = { version = "0.37", features = ["file", "http", "svg"] }
 image = { version = "0.25.1", features = ["png"] }
 clap = { version = "4.6", features = ["derive"] }
+egui_system_font_frog.git = "https://github.com/crumblingstatue/egui_system_font_frog.git"
+
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 1
+panic = "abort"
 
 [profile.release]
 panic = "abort"

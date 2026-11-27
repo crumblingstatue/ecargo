@@ -165,7 +165,7 @@ impl Gui {
 pub fn do_ui(app: &mut App, ui: &mut egui::Ui) {
     if let Some(payload) = &app.gui.modal_payload {
         let mut close = false;
-        egui::Modal::new("modal_popup".into()).show(ui, |ui| {
+        egui::Modal::new(egui::Id::unique("modal_popup")).show(ui, |ui| {
             let (enter, esc) = ui.input(|inp| {
                 (
                     inp.key_pressed(egui::Key::Enter),
@@ -192,7 +192,7 @@ pub fn do_ui(app: &mut App, ui: &mut egui::Ui) {
     match &mut app.project {
         Some(proj) => project_ui(proj, ui, &mut app.gui, &mut app.config),
         None => {
-            egui::CentralPanel::default().show_inside(ui, |ui| match &mut app.load {
+            egui::CentralPanel::default().show(ui, |ui| match &mut app.load {
                 Some(load) => {
                     ui.label(format!("Loading project at \"{}\"...", load.path.display()));
                     ui.label(&load.msg);
@@ -241,7 +241,7 @@ pub fn project_ui(project: &mut Project, ui: &mut egui::Ui, gui: &mut Gui, cfg: 
     if let (Some(key), true) = (gui.secondary_pkg, gui.show_sidebar) {
         let re = egui::Panel::right("right_panel")
             .max_size(ui.content_rect().width() / 2.5)
-            .show_inside(ui, |ui| {
+            .show(ui, |ui| {
                 let pkg = &project.packages[key];
                 pkg_info_ui(ui, pkg, &project.packages, gui, cfg);
             });
@@ -249,7 +249,7 @@ pub fn project_ui(project: &mut Project, ui: &mut egui::Ui, gui: &mut Gui, cfg: 
     } else {
         gui.right_panel_left = ui.content_rect().width();
     }
-    egui::CentralPanel::default().show_inside(ui, |ui| match gui.tab {
+    egui::CentralPanel::default().show(ui, |ui| match gui.tab {
         Tab::ViewSingle => tab::view_single_ui(ui, gui, project, cfg),
         Tab::PackageList => tab::package_list_ui(project, ui, gui),
         Tab::Markdown => tab::markdown_ui(ui, gui, project),
